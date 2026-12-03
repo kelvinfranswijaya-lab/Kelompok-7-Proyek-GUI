@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "MainApp",
+      "request": "launch",
+      "mainClass": "view.MainApp",
+      "projectName": "TokoBangunan_d140fcd3"
+    },
+    {
+      "type": "java",
+      "name": "Toko Bangunan (App)",
+      "request": "launch",
+      "mainClass": "App",
+      "vmArgs": "--module-path \"C:/javafx-sdk/javafx-sdk-27/lib\" --add-modules javafx.controls,javafx.fxml,javafx.web --enable-native-access=javafx.graphics --enable-native-access=javafx.web"
+    },
+    {
+      "type": "java",
+      "name": "Seed Data (jalankan sekali)",
+      "request": "launch",
+      "mainClass": "database.SeedData",
+      "vmArgs": "--module-path \"C:/javafx-sdk/javafx-sdk-27/lib\" --add-modules javafx.controls,javafx.fxml,javafx.web --enable-native-access=javafx.graphics --enable-native-access=javafx.web"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+bin/
+out/
+*.class
+sources.txt
+.DS_Store
+Thumbs.db

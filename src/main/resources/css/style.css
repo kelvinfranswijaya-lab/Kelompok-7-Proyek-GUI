@@ -1,0 +1,52 @@
+.root {
+    -fx-font-size: 13px;
+}
+
+/* ===== Login ===== */
+.login-root { -fx-background-color: white; }
+.title-label { -fx-font-size: 26px; -fx-font-weight: bold; }
+.subtitle-label { -fx-text-fill: #666666; }
+.error-label { -fx-text-fill: #d9534f; }
+
+/* ===== Sidebar ===== */
+.sidebar { -fx-background-color: #2f3e52; }
+.sidebar-title { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; }
+.sidebar-greeting { -fx-text-fill: white; -fx-font-weight: bold; }
+.sidebar-button {
+    -fx-background-color: #e9edf2;
+    -fx-text-fill: #222222;
+    -fx-cursor: hand;
+}
+.sidebar-button:hover { -fx-background-color: #ffffff; }
+
+/* ===== Tombol ===== */
+.primary-button {
+    -fx-background-color: #4a90d9;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+.primary-button:hover { -fx-background-color: #357abd; }
+.primary-button:disabled { -fx-opacity: 0.5; }
+.danger-button {
+    -fx-background-color: #d9534f;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+.danger-button:hover { -fx-background-color: #c9302c; }
+.danger-button:disabled { -fx-opacity: 0.5; }
+
+/* ===== Label ===== */
+.section-label { -fx-font-size: 15px; -fx-font-weight: bold; }
+.total-label { -fx-font-size: 16px; -fx-font-weight: bold; }
+.hint-label { -fx-text-fill: #777777; -fx-font-size: 11px; }
+
+/* ===== Status Bar ===== */
+.status-bar {
+    -fx-background-color: #f4f6f9;
+    -fx-border-color: #d8dee6;
+    -fx-border-width: 1 0 0 0;
+}
+.status-label {
+    -fx-text-fill: #44546a;
+    -fx-font-size: 12px;
+}

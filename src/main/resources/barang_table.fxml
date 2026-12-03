@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.BarangTableController" spacing="12">
+   <padding>
+      <Insets top="15" right="15" bottom="15" left="15"/>
+   </padding>
+   <Label text="Kelola Barang (Cat, Semen, Keramik, Pipa, Paku, Palu, Obeng)" styleClass="section-label"/>
+
+   <GridPane hgap="12" vgap="10">
+      <Label text="Jenis:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+      <ComboBox fx:id="jenisCombo" prefWidth="260" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+      <Label text="Nama barang:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+      <TextField fx:id="namaField" prefWidth="220" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+      <Label text="Merek:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+      <TextField fx:id="merekField" prefWidth="260" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+      <Label text="Satuan:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+      <TextField fx:id="satuanField" prefWidth="220" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+      <Label text="Harga (Rp):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+      <TextField fx:id="hargaField" prefWidth="260" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+      <Label text="Stok:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+      <TextField fx:id="stokField" prefWidth="220" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+      <Label fx:id="label1" text="Warna:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+      <TextField fx:id="field1" prefWidth="260" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+      <Label fx:id="label2" text="Volume (liter):" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+      <TextField fx:id="field2" prefWidth="220" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+   </GridPane>
+
+   <HBox spacing="10" alignment="CENTER_LEFT">
+      <Button fx:id="submitBtn" text="Submit" onAction="#handleSubmit" styleClass="primary-button"/>
+      <Button fx:id="updateBtn" text="Update" onAction="#handleUpdate" styleClass="primary-button"/>
+      <Button fx:id="deleteBtn" text="Delete" onAction="#handleDelete" styleClass="danger-button"/>
+      <Button text="Clear" onAction="#handleClear"/>
+      <Button text="Muat Ulang" onAction="#handleRefresh"/>
+      <Label text="Untuk menambah stok: pilih barang di tabel, ubah Stok, lalu Update." styleClass="hint-label"/>
+   </HBox>
+
+   <TableView fx:id="table" VBox.vgrow="ALWAYS">
+      <columns>
+         <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+         <TableColumn fx:id="colJenis" text="Jenis" prefWidth="80"/>
+         <TableColumn fx:id="colNama" text="Nama" prefWidth="170"/>
+         <TableColumn fx:id="colMerek" text="Merek" prefWidth="110"/>
+         <TableColumn fx:id="colHarga" text="Harga" prefWidth="105"/>
+         <TableColumn fx:id="colStok" text="Stok" prefWidth="60"/>
+         <TableColumn fx:id="colSatuan" text="Satuan" prefWidth="70"/>
+         <TableColumn fx:id="colDetail" text="Detail" prefWidth="360"/>
+      </columns>
+   </TableView>
+</VBox>

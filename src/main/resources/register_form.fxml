@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.RegisterController"
+      alignment="CENTER" spacing="14" prefWidth="460" styleClass="login-root">
+   <padding>
+      <Insets top="26" right="36" bottom="26" left="36"/>
+   </padding>
+   <Label text="Daftar Akun Penjual" styleClass="title-label"/>
+   <GridPane hgap="10" vgap="12" alignment="CENTER">
+      <Label text="Nama:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+      <TextField fx:id="namaField" prefWidth="250" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+      <Label text="Username (email):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+      <TextField fx:id="usernameField" prefWidth="250" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+      <Label text="Password:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+      <PasswordField fx:id="passwordField" prefWidth="250" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+      <Label text="Ulangi password:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+      <PasswordField fx:id="ulangiField" prefWidth="250" onAction="#handleDaftar"
+                     GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+   </GridPane>
+   <Label text="Password 8-20 karakter: angka, huruf besar, huruf kecil, karakter spesial." styleClass="hint-label" wrapText="true"/>
+   <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+   <HBox spacing="10" alignment="CENTER">
+      <Button text="Daftar" onAction="#handleDaftar" styleClass="primary-button"/>
+      <Button text="Batal" onAction="#handleBatal"/>
+   </HBox>
+</VBox>

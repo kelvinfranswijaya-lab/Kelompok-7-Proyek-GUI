@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.UserTableController" spacing="12">
+   <padding>
+      <Insets top="15" right="15" bottom="15" left="15"/>
+   </padding>
+   <Label text="Kelola Pengguna (User: Penjual dan Pembeli)" styleClass="section-label"/>
+
+   <GridPane hgap="12" vgap="10">
+      <Label text="Nama:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+      <TextField fx:id="namaField" prefWidth="300" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+      <Label text="Peran:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+      <ComboBox fx:id="peranCombo" prefWidth="150" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+   </GridPane>
+
+   <VBox fx:id="penjualBox" spacing="10">
+      <GridPane hgap="12" vgap="10">
+         <Label text="Username (email):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+         <TextField fx:id="usernameField" prefWidth="300" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+         <Label text="Password:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+         <PasswordField fx:id="passwordField" prefWidth="300"
+                        promptText="Kosongkan saat Update jika tidak diganti"
+                        GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+      </GridPane>
+   </VBox>
+
+   <HBox spacing="10">
+      <Button fx:id="submitBtn" text="Submit" onAction="#handleSubmit" styleClass="primary-button"/>
+      <Button fx:id="updateBtn" text="Update" onAction="#handleUpdate" styleClass="primary-button"/>
+      <Button fx:id="deleteBtn" text="Delete" onAction="#handleDelete" styleClass="danger-button"/>
+      <Button text="Clear" onAction="#handleClear"/>
+   </HBox>
+
+   <TableView fx:id="table" VBox.vgrow="ALWAYS">
+      <columns>
+         <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+         <TableColumn fx:id="colNama" text="Nama" prefWidth="220"/>
+         <TableColumn fx:id="colPeran" text="Peran" prefWidth="100"/>
+         <TableColumn fx:id="colLainnya" text="Lainnya" prefWidth="320"/>
+      </columns>
+   </TableView>
+</VBox>

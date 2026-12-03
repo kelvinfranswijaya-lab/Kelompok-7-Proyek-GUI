@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Nota {{NO_NOTA}}</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #222; margin: 30px; font-size: 14px; }
+  h1 { margin: 0; font-size: 26px; }
+  .sub { color: #666; margin-bottom: 20px; }
+  .meta { width: 100%; margin-bottom: 20px; }
+  .meta td { padding: 3px 0; vertical-align: top; }
+  .meta td.k { width: 110px; color: #555; }
+  table.items { width: 100%; border-collapse: collapse; }
+  table.items th { background: #2f3e52; color: #fff; padding: 8px; text-align: left; }
+  table.items td { border-bottom: 1px solid #ddd; padding: 8px; }
+  .r { text-align: right; }
+  .c { text-align: center; }
+  .total td { font-weight: bold; font-size: 16px; border-top: 2px solid #2f3e52; border-bottom: none; }
+  .foot { margin-top: 40px; color: #666; font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>INVOICE</h1>
+  <div class="sub"><b>{{TOKO}}</b><br>{{ALAMAT}}</div>
+
+  <table class="meta">
+    <tr><td class="k">No. Nota</td><td>: {{NO_NOTA}}</td></tr>
+    <tr><td class="k">No. Transaksi</td><td>: {{NO_TRX}}</td></tr>
+    <tr><td class="k">Tanggal</td><td>: {{TANGGAL}}</td></tr>
+    <tr><td class="k">Penjual</td><td>: {{PENJUAL}}</td></tr>
+    <tr><td class="k">Pembeli</td><td>: {{PEMBELI}}</td></tr>
+  </table>
+
+  <table class="items">
+    <tr>
+      <th class="c">No</th><th>Barang</th><th class="r">Harga</th>
+      <th class="c">Jumlah</th><th class="r">Subtotal</th>
+    </tr>
+    {{ROWS}}
+    <tr class="total">
+      <td colspan="3" class="r">TOTAL ITEM</td><td class="c">{{TOTAL_ITEM}}</td><td></td>
+    </tr>
+    <tr class="total">
+      <td colspan="4" class="r">TOTAL</td><td class="r">{{TOTAL}}</td>
+    </tr>
+  </table>
+
+  <div class="foot">Terima kasih telah berbelanja di {{TOKO}}.</div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.PenjualanTableController" spacing="10">
+   <padding>
+      <Insets top="15" right="15" bottom="15" left="15"/>
+   </padding>
+
+   <Label text="Transaksi Penjualan Baru" styleClass="section-label"/>
+
+   <GridPane hgap="12" vgap="10">
+      <Label text="Penjual:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+      <ComboBox fx:id="penjualCombo" prefWidth="240" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+      <Label text="Pembeli:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+      <ComboBox fx:id="pembeliCombo" prefWidth="240" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+      <Label text="Barang:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+      <ComboBox fx:id="barangCombo" promptText="-- Pilih barang --" prefWidth="560"
+                GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+      <Label text="Jumlah:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+      <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3">
+         <TextField fx:id="qtyField" text="1" prefWidth="70" onAction="#handleAddItem"/>
+         <Button text="Tambah ke Keranjang" onAction="#handleAddItem" styleClass="primary-button"/>
+         <Label text="(No. nota, nomor transaksi, tanggal dan waktu terisi otomatis saat disimpan)" styleClass="hint-label"/>
+      </HBox>
+   </GridPane>
+
+   <TableView fx:id="cartTable" prefHeight="140" minHeight="110">
+      <columns>
+         <TableColumn fx:id="colCartNama" text="Barang" prefWidth="320"/>
+         <TableColumn fx:id="colCartHarga" text="Harga" prefWidth="130"/>
+         <TableColumn fx:id="colCartQty" text="Jumlah" prefWidth="80"/>
+         <TableColumn fx:id="colCartSubtotal" text="Subtotal" prefWidth="140"/>
+      </columns>
+   </TableView>
+
+   <HBox spacing="10" alignment="CENTER_LEFT">
+      <Button text="Hapus Item" onAction="#handleRemoveItem"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Label fx:id="totalLabel" text="0 item  |  Total: Rp0" styleClass="total-label"/>
+      <Button text="Simpan Penjualan" onAction="#handleSave" styleClass="primary-button"/>
+   </HBox>
+
+   <Separator/>
+
+   <HBox spacing="10" alignment="CENTER_LEFT">
+      <Label fx:id="historyLabel" text="Riwayat Penjualan" styleClass="section-label"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="Muat Ulang" onAction="#handleRefresh"/>
+      <Button text="Lihat Nota" onAction="#handleInvoice" styleClass="primary-button"/>
+      <Button text="Hapus" onAction="#handleDeleteSale" styleClass="danger-button"/>
+   </HBox>
+
+   <TableView fx:id="historyTable" VBox.vgrow="ALWAYS" minHeight="110">
+      <columns>
+         <TableColumn fx:id="colNoTrx" text="No. Trx" prefWidth="70"/>
+         <TableColumn fx:id="colNoNota" text="No. Nota" prefWidth="125"/>
+         <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="140"/>
+         <TableColumn fx:id="colPenjual" text="Penjual" prefWidth="160"/>
+         <TableColumn fx:id="colPembeli" text="Pembeli" prefWidth="160"/>
+         <TableColumn fx:id="colJumlah" text="Jumlah Item" prefWidth="100"/>
+         <TableColumn fx:id="colTotal" text="Total" prefWidth="140"/>
+      </columns>
+   </TableView>
+
+   <Label text="Isi nota terpilih (barang dan kuantitasnya)" styleClass="section-label"/>
+   <TableView fx:id="detailTable" prefHeight="110" minHeight="80">
+      <columns>
+         <TableColumn fx:id="colDetNama" text="Barang" prefWidth="320"/>
+         <TableColumn fx:id="colDetHarga" text="Harga Satuan" prefWidth="130"/>
+         <TableColumn fx:id="colDetQty" text="Jumlah" prefWidth="80"/>
+         <TableColumn fx:id="colDetSubtotal" text="Subtotal" prefWidth="140"/>
+      </columns>
+   </TableView>
+</VBox>

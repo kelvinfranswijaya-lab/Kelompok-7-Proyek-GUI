@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController"
+            prefWidth="1150" prefHeight="740">
+   <left>
+      <VBox styleClass="sidebar" spacing="10" prefWidth="200">
+         <padding>
+            <Insets top="20" right="15" bottom="20" left="15"/>
+         </padding>
+         <Label text="TOKO BANGUNAN PAK GONDES" wrapText="true" styleClass="sidebar-title"/>
+         <Separator/>
+         <Button text="Penjualan" onAction="#openPenjualan" maxWidth="Infinity" styleClass="sidebar-button"/>
+         <Button text="Kelola Barang" onAction="#openBarang" maxWidth="Infinity" styleClass="sidebar-button"/>
+         <Button text="Kelola Pengguna" onAction="#openUser" maxWidth="Infinity" styleClass="sidebar-button"/>
+         <Region VBox.vgrow="ALWAYS"/>
+         <Separator/>
+         <Label fx:id="greetingLabel" styleClass="sidebar-greeting"/>
+         <Button text="Logout" onAction="#handleLogout" maxWidth="Infinity" styleClass="sidebar-button"/>
+      </VBox>
+   </left>
+   <center>
+      <TabPane fx:id="tabPane" tabClosingPolicy="ALL_TABS"/>
+   </center>
+   <bottom>
+      <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+         <padding>
+            <Insets top="5" right="12" bottom="5" left="12"/>
+         </padding>
+         <Label fx:id="lblStatus" text="Status Database: Mengecek koneksi..." styleClass="status-label"/>
+      </HBox>
+   </bottom>
+</BorderPane>
